@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Coding - ปฏิวัติการเขียนโค้ดด้วยพลัง AI โดย Chanittra Saetan</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f5ff',
+                            100: '#e0ebff',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                            violet: '#8b5cf6',
+                            emerald: '#10b981'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Sarabun', 'sans-serif'],
+                    }
+                }
+            },
+            darkMode: 'class'
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Sarabun:wght@300;400;500;600;700;800&display=swap');
+        
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        
+        .dark .glassmorphism {
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glow-effect {
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.2);
+        }
+        
+        .dark .glow-effect {
+            box-shadow: 0 0 40px rgba(139, 92, 246, 0.35);
+        }
+
+        /* Technical Interactive Grid Backdrop */
+        .tech-grid {
+            background-image: 
+                linear-gradient(rgba(99, 102, 241, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99, 102, 241, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        
+        .dark .tech-grid {
+            background-image: 
+                linear-gradient(rgba(139, 92, 246, 0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(139, 92, 246, 0.07) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Mesh neon blobs moving under the glass */
+        .neon-blob {
+            filter: blur(120px);
+            opacity: 0.5;
+            transition: all 1s ease-in-out;
+        }
+        .dark .neon-blob {
+            opacity: 0.65;
+        }
+    </style>
+</head>
+<body class="bg-indigo-50/50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-500 font-sans min-h-screen flex flex-col relative overflow-x-hidden">
+
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="tech-grid absolute inset-0 opacity-100"></div>
+        <div class="neon-blob absolute -top-40 -left-40 w-[600px] h-[600px] rounded-full bg-gradient-to-tr from-blue-400 to-indigo-600 dark:from-indigo-900 dark:to-purple-900 animate-pulse"></div>
+        <div class="neon-blob absolute top-1/3 -right-40 w-[500px] h-[500px] rounded-full bg-gradient-to-tr from-pink-400 to-rose-600 dark:from-purple-950 dark:to-pink-900/50" style="animation-delay: 3s;"></div>
+        <div class="neon-blob absolute -bottom-40 left-1/3 w-[700px] h-[700px] rounded-full bg-gradient-to-tr from-emerald-300 to-teal-500 dark:from-emerald-950/40 dark:to-teal-900/40" style="animation-delay: 1.5s;"></div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="main-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-2">
+                    <div class="p-2 rounded-xl bg-gradient-to-tr from-brand-500 to-brand-violet text-white shadow-lg shadow-brand-500/25">
+                        <i data-lucide="sparkles" class="w-6 h-6 animate-pulse"></i>
+                    </div>
+                    <span class="font-black text-xl tracking-tight bg-gradient-to-r from-brand-600 to-brand-violet bg-clip-text text-transparent dark:from-blue-400 dark:to-purple-400">Vibe Coding</span>
+                </div>
+
+                <!-- Desktop Navigation Menu -->
+                <nav class="hidden xl:flex items-center gap-6 font-medium">
+                    <a href="#home" class="hover:text-brand-500 transition-colors py-2 text-sm lg:text-base">หน้าแรก</a>
+                    <a href="#about" class="hover:text-brand-500 transition-colors py-2 text-sm lg:text-base">Vibe Coding คืออะไร?</a>
+                    <a href="#simulator" class="hover:text-brand-500 transition-colors py-2 text-sm lg:text-base">ลองสัมผัส Vibe</a>
+                    <a href="#prog-skills" class="hover:text-brand-500 transition-colors py-2 text-sm lg:text-base text-brand-600 dark:text-brand-500 font-semibold">ทักษะการเขียนโปรแกรม</a>
+                    <a href="#skills" class="hover:text-brand-500 transition-colors py-2 text-sm lg:text-base">ทักษะ Vibe Coder</a>
+                    <a href="#quiz" class="hover:text-brand-500 transition-colors py-2 text-sm lg:text-base">แบบทดสอบ</a>
+                </nav>
+
+                <!-- Action Button & Premium Dark Mode Toggle (Desktop) -->
+                <div class="hidden xl:flex items-center gap-6 z-10">
+                    <!-- Premium Colorful Toggle -->
+                    <button id="theme-toggle" class="relative w-16 h-8 rounded-full p-1 transition-all duration-500 bg-gradient-to-r from-sky-400 via-sky-300 to-blue-400 dark:from-slate-950 dark:via-purple-950 dark:to-slate-900 border border-slate-300/40 dark:border-slate-800/80 shadow-inner overflow-hidden flex items-center group cursor-pointer" aria-label="Toggle dark mode">
+                        <!-- Clouds background element (Light Mode) -->
+                        <div class="absolute right-2 opacity-100 dark:opacity-0 transition-opacity duration-500 flex items-center pointer-events-none text-white/80 animate-bounce" style="animation-duration: 4s;">
+                            <i data-lucide="cloud" class="w-4 h-4 fill-white/30"></i>
+                        </div>
+                        <!-- Stars background element (Dark Mode) -->
+                        <div class="absolute left-2.5 opacity-0 dark:opacity-100 transition-opacity duration-500 flex items-center pointer-events-none text-yellow-200/80">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5 animate-pulse"></i>
+                        </div>
+                        
+                        <!-- sliding knob (Sun/Moon) -->
+                        <div class="w-6 h-6 rounded-full transition-transform duration-500 transform translate-x-0 dark:translate-x-8 shadow-md flex items-center justify-center overflow-hidden bg-gradient-to-tr from-amber-400 to-yellow-300 dark:from-slate-100 dark:to-slate-300">
+                            <!-- Sun Internal Glow (Light) -->
+                            <span class="dark:hidden w-3 h-3 rounded-full bg-amber-500/20 animate-ping absolute"></span>
+                            <i data-lucide="sun" class="dark:hidden w-4 h-4 text-amber-600 absolute"></i>
+                            
+                            <!-- Moon details (Dark) -->
+                            <i data-lucide="moon" class="hidden dark:block w-3.5 h-3.5 text-indigo-900 absolute"></i>
+                        </div>
+                    </button>
+
+                    <a href="#simulator" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-500 to-brand-violet text-white font-bold text-sm hover:opacity-90 shadow-lg shadow-brand-500/25 transition-all transform hover:-translate-y-0.5">
+                        ลองรัน Vibe
+                    </a>
+                </div>
+
+                <!-- Mobile menu button & Premium Toggle (Mobile) -->
+                <div class="flex items-center gap-4 xl:hidden z-10">
+                    <!-- Premium Colorful Toggle Mobile -->
+                    <button id="mobile-theme-toggle" class="relative w-14 h-7 rounded-full p-0.5 transition-all duration-500 bg-gradient-to-r from-sky-400 to-blue-400 dark:from-slate-950 dark:to-indigo-950 border border-slate-300/40 dark:border-slate-800/80 shadow-inner overflow-hidden flex items-center cursor-pointer" aria-label="Toggle dark mode mobile">
+                        <!-- sliding knob Mobile -->
+                        <div class="w-5 h-5 rounded-full transition-transform duration-500 transform translate-x-0 dark:translate-x-7 shadow-md flex items-center justify-center overflow-hidden bg-gradient-to-tr from-amber-400 to-yellow-300 dark:from-slate-100 dark:to-slate-300">
+                            <i data-lucide="sun" class="dark:hidden w-3 h-3 text-amber-600"></i>
+                            <i data-lucide="moon" class="hidden dark:block w-3 h-3 text-indigo-900"></i>
+                        </div>
+                    </button>
+
+                    <button id="menu-btn" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors" aria-label="Toggle Menu">
+                        <i data-lucide="menu" class="w-6 h-6" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden xl:hidden border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-4 pt-2 pb-6 space-y-3 transition-all duration-300">
+            <a href="#home" class="block py-2.5 px-4 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">หน้าแรก</a>
+            <a href="#about" class="block py-2.5 px-4 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">Vibe Coding คืออะไร?</a>
+            <a href="#simulator" class="block py-2.5 px-4 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">ลองสัมผัส Vibe</a>
+            <a href="#prog-skills" class="block py-2.5 px-4 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-brand-600 dark:text-brand-400">ทักษะการเขียนโปรแกรม</a>
+            <a href="#skills" class="block py-2.5 px-4 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">ทักษะ Vibe Coder</a>
+            <a href="#quiz" class="block py-2.5 px-4 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">แบบทดสอบ</a>
+            <div class="pt-4 px-4">
+                <a href="#simulator" class="block w-full py-3 text-center rounded-xl bg-gradient-to-r from-brand-500 to-brand-violet text-white font-semibold">
+                    ลองรัน Vibe เลย
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow pt-16 sm:pt-20 z-10 relative">
+        <!-- Section 1: Hero Section (Home) -->
+        <section id="home" class="relative overflow-hidden min-h-[90vh] flex items-center py-12 lg:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <!-- Text Area -->
+                    <div class="space-y-6 text-center lg:text-left z-10">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-50/80 dark:bg-slate-900/80 border border-brand-100 dark:border-brand-800/50 text-brand-600 dark:text-brand-300 text-xs sm:text-sm font-bold tracking-wide uppercase shadow-sm">
+                            <span class="flex h-2 w-2 rounded-full bg-brand-emerald animate-ping"></span>
+                            The Future of Software Development
+                        </div>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight tracking-tight text-slate-900 dark:text-white">
+                            ทำความรู้จักกับ <br class="hidden sm:inline">
+                            <span class="gradient-text">Vibe Coding</span>
+                        </h1>
+                        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                            เปลี่ยนผ่านจากยุคที่โปรแกรมเมอร์ต้องพิมพ์โค้ดเองทุกบรรทัด สู่ยุคที่เราสวมบทบาทเป็น "ผู้ควบคุมกระบวนการสร้างและประเมินผล" ร่วมมือกับสุดยอดผู้ช่วย AI เพื่อเปลี่ยนจินตนาการให้กลายเป็นแอปพลิเคชันจริงได้รวดเร็วยิ่งกว่าเดิม
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                            <a href="#about" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-extrabold hover:shadow-xl dark:hover:shadow-white/10 text-center transition-all flex items-center justify-center gap-2">
+                                เรียนรู้เพิ่มเติม
+                                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                            </a>
+                            <a href="#simulator" class="w-full sm:w-auto px-8 py-4 rounded-xl border-2 border-slate-300 dark:border-slate-700 bg-white/20 dark:bg-slate-900/10 hover:bg-white/40 dark:hover:bg-slate-800/30 font-bold text-center transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="play" class="w-5 h-5"></i>
+                                ทดลองใช้งาน AI Simulator
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Graphic/Illustration Area -->
+                    <div class="relative flex justify-center items-center">
+                        <div class="w-full max-w-lg relative z-10 glassmorphism rounded-3xl p-6 glow-effect border border-slate-200/50 dark:border-slate-800 overflow-hidden group">
+                            <!-- Background Glowing Image inside card for vibrant aesthetic -->
+                            <div class="absolute inset-0 opacity-10 dark:opacity-[0.15] z-0 pointer-events-none transition-transform duration-700 group-hover:scale-105">
+                                <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=800&q=80" alt="Cyber Network Background" class="w-full h-full object-cover" onerror="this.style.display='none'">
+                            </div>
+
+                            <!-- Header window look -->
+                            <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 mb-4 relative z-10">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-3.5 h-3.5 rounded-full bg-red-400"></span>
+                                    <span class="w-3.5 h-3.5 rounded-full bg-yellow-400"></span>
+                                    <span class="w-3.5 h-3.5 rounded-full bg-green-400"></span>
+                                </div>
+                                <span class="text-xs text-slate-400 font-mono font-bold">vibe-controller.py</span>
+                                <span class="w-4 h-4"></span>
+                            </div>
+                            <!-- Terminal area -->
+                            <div class="font-mono text-xs sm:text-sm space-y-3 overflow-hidden text-slate-600 dark:text-slate-300 relative z-10">
+                                <p class="text-brand-emerald flex items-center gap-2">
+                                    <span>$</span> <span>npm run vibe</span>
+                                </p>
+                                <p class="text-brand-violet font-semibold">ℹ️ [Vibe System] กำลังสแกนความต้องการ...</p>
+                                <div class="p-3 bg-slate-100/80 dark:bg-slate-800/40 rounded-xl border border-white/20 dark:border-slate-800/50 space-y-1">
+                                    <p class="text-slate-500 font-medium">// AI กำลังออกแบบโครงสร้างฐานข้อมูล...</p>
+                                    <p class="text-slate-700 dark:text-slate-200 font-bold">"โปรดสร้างหน้าเว็บขายสินค้าแนว Minimalistic มีโหมดมืดสว่าง"</p>
+                                </div>
+                                <div class="flex items-center justify-between p-3 rounded-lg bg-green-500/10 border border-green-500/20 text-green-600 dark:text-green-400 text-xs font-bold">
+                                    <div class="flex items-center gap-2">
+                                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                                        <span>Deploy บน Cloud สำเร็จแล้ว!</span>
+                                    </div>
+                                    <span class="font-mono">1.2 วินาที</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Background abstract geometric elements -->
+                        <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-indigo-500/20 rounded-2xl transform rotate-12 -z-10 blur-xl"></div>
+                        <div class="absolute -top-6 -right-6 w-32 h-32 bg-pink-500/20 rounded-2xl transform -rotate-12 -z-10 blur-xl"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Vibe Coding คืออะไร? (About) -->
+        <section id="about" class="py-20 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <!-- Section Title -->
+                <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                    <span class="px-3 py-1 rounded-full bg-brand-violet/10 dark:bg-brand-violet/20 border border-brand-violet/20 text-brand-violet text-xs font-extrabold uppercase tracking-widest">About Vibe Coding</span>
+                    <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                        การเขียนโค้ดแนวใหม่ที่เรียกว่า <span class="gradient-text">Vibe Coding</span>
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed">
+                        ไม่ใช่คำศัพท์ล้อเลียน แต่เป็นปรากฏการณ์จริงเมื่อเครื่องมืออย่าง Cursor, Devin, Claude หรือ GPT-5 (o1) สามารถสร้างระบบที่ซับซ้อนได้จากความว่างเปล่า
+                    </p>
+                </div>
+
+                <!-- 3 Pillars Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                    <!-- Pillar Card 1 -->
+                    <div class="relative group p-8 rounded-3xl border border-slate-200/60 dark:border-slate-800/60 bg-white/70 dark:bg-slate-900/50 hover:shadow-2xl hover:shadow-brand-500/10 transition-all duration-300 hover:-translate-y-1.5 overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-6 shadow-md shadow-indigo-500/10">
+                            <i data-lucide="terminal" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-slate-900 dark:text-white">โค้ดโดยไม่ต้องพิมพ์ (No-Typing)</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                            เปลี่ยนจากการกุมขมับสะกดคำสั่งภาษาโปรแกรมมิ่ง มาเป็นการสั่งการผ่านไอเดีย ระบบจะตีความความต้องการและเขียนโครงสร้างทั้งหมดให้ภายในพริบตา
+                        </p>
+                    </div>
+
+                    <!-- Pillar Card 2 -->
+                    <div class="relative group p-8 rounded-3xl border border-slate-200/60 dark:border-slate-800/60 bg-white/70 dark:bg-slate-900/50 hover:shadow-2xl hover:shadow-brand-violet/10 transition-all duration-300 hover:-translate-y-1.5 overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-purple-500/5 to-pink-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="w-12 h-12 rounded-2xl bg-purple-100 dark:bg-purple-900/40 text-purple-600 dark:text-purple-400 flex items-center justify-center mb-6 shadow-md shadow-brand-violet/10">
+                            <i data-lucide="git-branch" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-slate-900 dark:text-white">ควบคุมภาพรวม (The Vibe)</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                            หน้าที่ของมนุษย์เปลี่ยนไปเป็น "ผู้กำกับ" (Director) ที่มองสถาปัตยกรรม ออกแบบประสบการณ์ผู้ใช้ และคอยเช็กว่าทุกอย่างให้ "Vibe" หรือผลลัพธ์ที่ตรงใจ
+                        </p>
+                    </div>
+
+                    <!-- Pillar Card 3 -->
+                    <div class="relative group p-8 rounded-3xl border border-slate-200/60 dark:border-slate-800/60 bg-white/70 dark:bg-slate-900/50 hover:shadow-2xl hover:shadow-brand-emerald/10 transition-all duration-300 hover:-translate-y-1.5 overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-teal-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-6 shadow-md shadow-emerald-500/10">
+                            <i data-lucide="zap" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-slate-900 dark:text-white">พัฒนาแบบก้าวกระโดด (10x Speed)</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                            สามารถสร้าง Prototype ได้ในเวลาหลักนาที จากเดิมที่ต้องใช้เวลาเป็นวัน ช่วยปลดล็อกจินตนาการและการทดลองตลาดไอเดียใหม่ ๆ ทันที
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Comparison Infographic -->
+                <div class="relative p-6 sm:p-10 rounded-3xl bg-slate-900/5 dark:bg-slate-900/30 border border-slate-200/60 dark:border-slate-800/80 overflow-hidden">
+                    <div class="absolute inset-0 opacity-10 dark:opacity-20 pointer-events-none z-0">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80" alt="Futuristic Tech Pattern" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white text-center mb-8 relative z-10">ความต่างระหว่าง Traditional VS Vibe Coding</h3>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch relative z-10">
+                        
+                        <!-- Traditional Card -->
+                        <div class="relative p-6 sm:p-8 rounded-2xl bg-white/80 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 overflow-hidden group">
+                            <div class="absolute inset-0 opacity-[0.03] pointer-events-none">
+                                <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?auto=format&fit=crop&w=600&q=80" alt="Code Terminal Background" class="w-full h-full object-cover">
+                            </div>
+                            <h4 class="text-xl font-black text-red-500 flex items-center gap-2 mb-4">
+                                <i data-lucide="x-circle" class="w-6 h-6"></i>
+                                Traditional Coding
+                            </h4>
+                            <ul class="space-y-4 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check" class="w-5 h-5 text-red-500 mt-0.5 shrink-0"></i>
+                                    <span>ต้องจำไวยากรณ์ (Syntax) แตกต่างกันของหลายภาษา</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check" class="w-5 h-5 text-red-500 mt-0.5 shrink-0"></i>
+                                    <span>ใช้เวลาส่วนใหญ่ไปกับการค้นหาและแก้ข้อผิดพลาด (Debugging)</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check" class="w-5 h-5 text-red-500 mt-0.5 shrink-0"></i>
+                                    <span>ขั้นตอนเยอะ: เขียนโค้ด, ตรวจสอบ, คอมไพล์, สร้างสภาพแวดล้อมระบบ</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Vibe Card -->
+                        <div class="relative p-6 sm:p-8 rounded-2xl bg-white/80 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 overflow-hidden group">
+                            <!-- High quality artistic rendering overlay -->
+                            <div class="absolute inset-0 opacity-[0.06] pointer-events-none transition-transform duration-700 group-hover:scale-105">
+                                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80" alt="Beautiful fluid 3D render" class="w-full h-full object-cover">
+                            </div>
+                            <h4 class="text-xl font-black text-emerald-500 flex items-center gap-2 mb-4">
+                                <i data-lucide="check-circle" class="w-6 h-6"></i>
+                                Vibe Coding
+                            </h4>
+                            <ul class="space-y-4 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check" class="w-5 h-5 text-emerald-500 mt-0.5 shrink-0"></i>
+                                    <span>ใช้ภาษาธรรมชาติ (Natural Language) เพื่อควบคุมกระบวนการ</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check" class="w-5 h-5 text-emerald-500 mt-0.5 shrink-0"></i>
+                                    <span>AI เป็นผู้เขียนและทำหน้าที่แก้บั๊ก (Debugging) อัตโนมัติ</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check" class="w-5 h-5 text-emerald-500 mt-0.5 shrink-0"></i>
+                                    <span>มีสมาธิอยู่กับการออกแบบตรรกะระดับสูงและฟังก์ชันสำคัญ</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Interactive Simulator (ลองสัมผัส Vibe) -->
+        <section id="simulator" class="py-20 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <!-- Section Title -->
+                <div class="text-center max-w-3xl mx-auto space-y-4 mb-12">
+                    <span class="px-3 py-1 rounded-full bg-brand-500/10 dark:bg-brand-500/20 border border-brand-500/20 text-brand-500 text-xs font-extrabold uppercase tracking-widest">Interactive Simulator</span>
+                    <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                        <i data-lucide="laptop" class="w-10 h-10 inline-block mr-2 text-brand-500 align-middle"></i>
+                        Interactive Vibe Coding Simulator
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-300">
+                        ลองเล่นเป็น Vibe Coder! ป้อนไอเดียที่คุณคิด แล้วให้ AI สรุปโมดูล พร้อมกับสร้างโค้ดและการประเมินผลลัพธ์ทันที
+                    </p>
+                </div>
+
+                <!-- Simulation Component -->
+                <div class="max-w-4xl mx-auto glassmorphism rounded-3xl overflow-hidden border border-slate-200/50 dark:border-slate-800 glow-effect relative group">
+                    <!-- Subtle background visual inside console -->
+                    <div class="absolute inset-0 opacity-[0.02] dark:opacity-[0.05] pointer-events-none">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80" alt="Futuristic Tech Screen" class="w-full h-full object-cover">
+                    </div>
+                    
+                    <div class="bg-slate-950/90 p-4 border-b border-slate-800 flex justify-between items-center text-white relative z-10">
+                        <div class="flex items-center gap-2">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-3.5 h-3.5 rounded-full bg-red-500"></span>
+                                <span class="w-3.5 h-3.5 rounded-full bg-yellow-500"></span>
+                                <span class="w-3.5 h-3.5 rounded-full bg-green-500"></span>
+                            </div>
+                            <span class="text-xs font-mono font-bold ml-2 text-slate-400">Vibe-Engine v1.5</span>
+                        </div>
+                        <div class="text-xs px-2.5 py-1 rounded-md bg-slate-800/80 border border-slate-700 text-brand-emerald animate-pulse font-bold">
+                            ● เชื่อมต่อ AI สมบูรณ์
+                        </div>
+                    </div>
+
+                    <!-- Inner Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 relative z-10">
+                        <!-- Left: Input & Prompt Template -->
+                        <div class="p-6 sm:p-8 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-800/50 space-y-5 bg-white/30 dark:bg-slate-900/10">
+                            <h3 class="text-lg font-extrabold flex items-center gap-2 text-slate-900 dark:text-white">
+                                <i data-lucide="keyboard" class="w-5 h-5 text-brand-500 animate-bounce"></i>
+                                สั่งการ AI ด้วยข้อความ (Prompt)
+                            </h3>
+                            <div class="space-y-2">
+                                <label for="vibe-prompt" class="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">ไอเดียโปรเจกต์</label>
+                                <textarea id="vibe-prompt" rows="3" class="w-full p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm font-semibold transition-all shadow-inner" placeholder="เช่น: สร้างแอปสุ่มร้านอาหารรอบตัวเราตอนเที่ยง"></textarea>
+                            </div>
+
+                            <!-- Templates Quick Click -->
+                            <div class="space-y-2.5">
+                                <span class="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">เทมเพลตแนะนำ</span>
+                                <div class="flex flex-wrap gap-2">
+                                    <button class="prompt-tag text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800/50 bg-white/80 dark:bg-slate-950/80 hover:bg-brand-50 dark:hover:bg-brand-900/30 hover:border-brand-300 dark:hover:border-brand-800 font-bold transition-all shadow-sm">
+                                        ⏱️ นาฬิกาจับเวลาออกกำลังกาย
+                                    </button>
+                                    <button class="prompt-tag text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800/50 bg-white/80 dark:bg-slate-950/80 hover:bg-brand-50 dark:hover:bg-brand-900/30 hover:border-brand-300 dark:hover:border-brand-800 font-bold transition-all shadow-sm">
+                                        🎨 เว็บพอร์ตโฟลิโอโทนพาสเทล
+                                    </button>
+                                    <button class="prompt-tag text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800/50 bg-white/80 dark:bg-slate-950/80 hover:bg-brand-50 dark:hover:bg-brand-900/30 hover:border-brand-300 dark:hover:border-brand-800 font-bold transition-all shadow-sm">
+                                        🐱 ระบบสุ่มคำแนะนำการเลี้ยงแมว
+                                    </button>
+                                </div>
+                            </div>
+
+                            <button id="vibe-generate-btn" class="w-full py-4 rounded-2xl bg-gradient-to-r from-brand-500 via-brand-violet to-pink-500 text-white font-extrabold hover:opacity-95 hover:shadow-lg hover:shadow-brand-500/20 transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="sparkles" class="w-5 h-5 animate-spin" style="animation-duration: 3s;"></i>
+                                เริ่มต้น Vibe Coding!
+                            </button>
+                        </div>
+
+                        <!-- Right: Output & Simulation Result -->
+                        <div class="p-6 sm:p-8 bg-slate-950 text-slate-200 flex flex-col min-h-[350px]">
+                            <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
+                                <span class="text-xs font-mono text-slate-400 flex items-center gap-1.5 font-bold">
+                                    <i data-lucide="terminal" class="w-4 h-4 text-slate-500"></i> Console Output
+                                </span>
+                                <button id="vibe-clear-btn" class="text-xs font-bold text-slate-500 hover:text-slate-300 transition-colors">ล้างหน้าจอ</button>
+                            </div>
+                            <!-- Simulation text box -->
+                            <div id="sim-console-text" class="font-mono text-xs sm:text-sm space-y-4 flex-grow overflow-y-auto max-h-[300px]">
+                                <p class="text-slate-400">// ป้อนไอเดียของคุณด้านซ้ายแล้วกดปุ่มเพื่อเริ่มเขียนโค้ดด้วย Vibe Coding...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3.5: ทักษะการเขียนโปรแกรม (Programming Skills) -->
+        <section id="prog-skills" class="py-20 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <!-- Section Title -->
+                <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                    <span class="px-3 py-1 rounded-full bg-indigo-500/10 dark:bg-indigo-500/20 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-xs font-extrabold uppercase tracking-widest">Core Foundations</span>
+                    <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                        ทักษะการเขียนโปรแกรมพื้นฐาน <br class="sm:hidden"> ที่ยังคง <span class="text-brand-violet font-black">ทรงคุณค่า</span>
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-300 text-base">
+                        แม้ AI จะเขียนโค้ดภาษาคอมพิวเตอร์อย่างรวดเร็วแทนเรา แต่ "ผู้ควบคุม AI" จำเป็นต้องเข้าใจแนวคิดวิทยาการคอมพิวเตอร์เพื่อชี้ทาง ออกแบบสถาปัตยกรรม และวิเคราะห์โครงสร้างแอปพลิเคชันอย่างเฉียบขาด
+                    </p>
+                </div>
+
+                <!-- Programming Skills Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Core skill 1 -->
+                    <div class="bg-white/75 dark:bg-slate-900/65 p-8 rounded-3xl border border-slate-200/50 dark:border-slate-800 hover:shadow-2xl hover:shadow-indigo-500/5 transition-all transform hover:-translate-y-1.5 duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shadow-sm">
+                                    <i data-lucide="code-2" class="w-6 h-6"></i>
+                                </div>
+                                <span class="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Level: 101</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3 text-slate-900 dark:text-white">Programming Logic & Flow</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                                ทักษะความเข้าใจตรรกะเบื้องต้น เช่น การทำงานแบบเงื่อนไข (Conditionals), การวนซ้ำ (Loops), และหลักการคิดเป็นขั้นตอน (Algorithmic Thinking) ทักษะนี้ช่วยให้คุณลำดับขั้นตอนคำสั่งเพื่อให้ AI ประมวลผลลัพธ์ได้อย่างแม่นยำ ไม่หลงทิศทาง
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs font-mono font-bold text-brand-violet flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 bg-brand-violet rounded-full animate-ping"></span>
+                            If-Else, Functions, Loops
+                        </div>
+                    </div>
+
+                    <!-- Core skill 2 -->
+                    <div class="bg-white/75 dark:bg-slate-900/65 p-8 rounded-3xl border border-slate-200/50 dark:border-slate-800 hover:shadow-2xl hover:shadow-emerald-500/5 transition-all transform hover:-translate-y-1.5 duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shadow-sm">
+                                    <i data-lucide="database" class="w-6 h-6"></i>
+                                </div>
+                                <span class="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Level: Intermediate</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3 text-slate-900 dark:text-white">Data Structures & DB</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                                ความเข้าใจเกี่ยวกับชนิดของข้อมูลและการจัดเก็บ เช่น อาเรย์ (Arrays), อ็อบเจกต์ (Objects), คีย์-แวลู (Key-Value) ตลอดจนโมเดลฐานข้อมูลแบบ SQL/NoSQL เพื่อจัดเตรียมโครงสร้างข้อมูลให้เชื่อมโยงและนำไปใช้งานต่อได้อย่างมีประสิทธิภาพสูงสุง
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs font-mono font-bold text-brand-violet flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 bg-brand-violet rounded-full animate-ping"></span>
+                            JSON, Objects, Schemas
+                        </div>
+                    </div>
+
+                    <!-- Core skill 3 -->
+                    <div class="bg-white/75 dark:bg-slate-900/65 p-8 rounded-3xl border border-slate-200/50 dark:border-slate-800 hover:shadow-2xl hover:shadow-amber-500/5 transition-all transform hover:-translate-y-1.5 duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center shadow-sm">
+                                    <i data-lucide="network" class="w-6 h-6"></i>
+                                </div>
+                                <span class="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Level: Advanced</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3 text-slate-900 dark:text-white">APIs & Integrations</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                                หลักการทำงานของระบบเครือข่ายและการรับส่งข้อมูลผ่านโปรโตคอล (REST APIs, HTTP Request, JSON Responses) การเข้าใจโครงสร้างเหล่านี้ ช่วยให้ Vibe Coder สามารถขยายขีดความสามารถของแอปโดยการเชื่อมต่อบริการ AI ภายนอกได้อย่างไร้รอยต่อ
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs font-mono font-bold text-brand-violet flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 bg-brand-violet rounded-full animate-ping"></span>
+                            Fetch, REST, Webhooks
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info Banner inside Section -->
+                <div class="mt-12 p-6 rounded-2xl bg-brand-500/10 border border-brand-500/20 text-slate-700 dark:text-slate-300 flex flex-col sm:flex-row items-center gap-4">
+                    <div class="p-3 rounded-full bg-brand-500 text-white shrink-0 shadow-lg shadow-brand-500/25">
+                        <i data-lucide="info" class="w-6 h-6"></i>
+                    </div>
+                    <p class="text-sm text-center sm:text-left leading-relaxed">
+                        <strong>บทสรุปผู้บริหาร:</strong> AI เขียนโค้ดแทนเราได้รวดเร็วประหนึ่ง "เครื่องพิมพ์ดีดอัจฉริยะ" แต่ผู้สั่งการยังจำเป็นต้องเข้าใจหลักวิศวกรรมซอฟต์แวร์เบื้องต้น เพื่อสืบสวนหาความบกพร่อง แก้ไขข้อผิดพลาด ตลอดจนรักษาระบบให้ยืดหยุ่นและปลอดภัยในระยะยาว
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: ทักษะสำคัญ (Skills) -->
+        <section id="skills" class="py-20 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <!-- Section Title -->
+                <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                    <span class="px-3 py-1 rounded-full bg-brand-violet/10 dark:bg-brand-violet/20 border border-brand-violet/20 text-brand-violet text-xs font-extrabold uppercase tracking-widest">Co-Creation Skills</span>
+                    <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                        ทักษะที่ <span class="gradient-text">Vibe Coder</span> ยุคใหม่ต้องครอบครอง
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg">
+                        นอกเหนือจากพื้นฐานแล้ว ทักษะเหล่านี้นำพาการทำงานร่วมกับ AI ไปสู่ผลลัพธ์การสร้างสรรค์โปรเจกต์ระดับ 10X อย่างยั่งยืน
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Skill Card 1 -->
+                    <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/40 hover:bg-white/90 dark:hover:bg-slate-900/70 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-10 h-10 rounded-xl bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 flex items-center justify-center mb-5 shadow-sm">
+                                <i data-lucide="message-square" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Prompt Engineering</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                                ศิลปะการคุยกับ AI การเลือกประโยคและบริบท (Context) ที่ทำให้ AI ประมวลผลและสร้างสถาปัตยกรรมที่ถูกต้องตรงประเด็นที่สุด
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Skill Card 2 -->
+                    <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/40 hover:bg-white/90 dark:hover:bg-slate-900/70 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-10 h-10 rounded-xl bg-cyan-100 dark:bg-cyan-900/30 text-cyan-600 dark:text-cyan-400 flex items-center justify-center mb-5 shadow-sm">
+                                <i data-lucide="eye" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">System Architecture & QA</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                                ทักษะการดูโครงสร้างภาพรวม เข้าใจการไหลของข้อมูล และการทดสอบระบบ เพื่อประเมินผลลัพธ์ที่ AI ส่งมอบว่ามีช่องโหว่ความปลอดภัยหรือไม่
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Skill Card 3 -->
+                    <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/40 hover:bg-white/90 dark:hover:bg-slate-900/70 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-10 h-10 rounded-xl bg-brand-violet/10 text-brand-violet flex items-center justify-center mb-5 shadow-sm">
+                                <i data-lucide="route" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Product Thinking</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                                การวางกลยุทธ์ฟังก์ชันที่ผู้ใช้ปลายทางต้องการ นำพาลำดับความสำคัญของแอปพลิเคชันอย่างเฉียบขาดเพื่อตอบสนองต่อผู้ใช้งาน
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Skill Card 4 -->
+                    <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/40 hover:bg-white/90 dark:hover:bg-slate-900/70 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-5 shadow-sm">
+                                <i data-lucide="shield-check" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">AI Alignment Guard</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                                ตรวจจับข้อผิดพลาดแบบหลอนของปัญญาประดิษฐ์ (AI Hallucinations) ซึ่งคอยส่งผลเสียโดยที่มองภายนอกอาจทำงานได้ปกติ
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: แบบทดสอบ (Quiz) -->
+        <section id="quiz" class="py-20 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <!-- Section Title -->
+                <div class="text-center max-w-3xl mx-auto space-y-4 mb-12">
+                    <span class="px-3 py-1 rounded-full bg-brand-violet/10 dark:bg-brand-violet/20 border border-brand-violet/20 text-brand-violet text-xs font-extrabold uppercase tracking-widest">Interactive Quiz</span>
+                    <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                        เช็กระดับความพร้อมการเป็น Vibe Coder
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-300">
+                        ลองทำแบบทดสอบแบบโต้ตอบ (Interactive Quiz) 4 ข้อ เพื่อเช็กความเข้าใจว่าคุณเข้าใจวิถีแห่ง Vibe Coding ระดับใด
+                    </p>
+                </div>
+
+                <!-- Quiz Card Container -->
+                <div class="max-w-2xl mx-auto bg-white/80 dark:bg-slate-950/80 backdrop-blur-md p-6 sm:p-10 rounded-3xl border border-slate-200/60 dark:border-slate-800 glow-effect relative overflow-hidden">
+                    <!-- Tech grid design context inside quiz -->
+                    <div class="absolute inset-0 opacity-[0.03] pointer-events-none">
+                        <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=600&q=80" alt="Space pattern" class="w-full h-full object-cover">
+                    </div>
+
+                    <div id="quiz-container" class="relative z-10">
+                        <!-- Header with dynamic progress -->
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="text-sm font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider" id="quiz-progress-text">คำถามข้อที่ 1 / 4</span>
+                            <span class="text-xs px-2.5 py-1 rounded bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 font-black" id="quiz-score-badge">คะแนน: 0</span>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="w-full bg-slate-100 dark:bg-slate-800 h-2.5 rounded-full mb-8 overflow-hidden">
+                            <div class="bg-gradient-to-r from-brand-500 via-brand-violet to-pink-500 h-full transition-all duration-300" id="quiz-progress-bar" style="width: 25%;"></div>
+                        </div>
+
+                        <!-- Question and answers -->
+                        <div class="space-y-6">
+                            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white" id="quiz-question">คำถามรอการโหลด...</h3>
+                            <div class="grid grid-cols-1 gap-4" id="quiz-answers-grid">
+                                <!-- Answers will be rendered via Javascript -->
+                            </div>
+                        </div>
+
+                        <!-- Control buttons -->
+                        <div class="flex items-center justify-between pt-8 border-t border-slate-100 dark:border-slate-800 mt-8">
+                            <button id="quiz-restart-btn" class="text-sm text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center gap-1.5 transition-colors font-bold">
+                                <i data-lucide="refresh-cw" class="w-4 h-4"></i> เริ่มทำใหม่
+                            </button>
+                            <button id="quiz-next-btn" class="px-6 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-extrabold hover:opacity-95 transition-all text-sm disabled:opacity-50 flex items-center gap-1" disabled>
+                                ถัดไป <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Result Area (Hidden initially) -->
+                    <div id="quiz-result" class="hidden text-center space-y-6 py-6 relative z-10">
+                        <div class="w-20 h-20 rounded-full bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto text-4xl mb-2 shadow-lg shadow-emerald-500/10">
+                            <i data-lucide="trophy" class="w-10 h-10 animate-bounce"></i>
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">แบบทดสอบเสร็จสมบูรณ์!</h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base max-w-md mx-auto" id="quiz-result-feedback">
+                            คุณตอบถูกทั้งหมด 4 ใน 4 ข้อ! คุณคือตัวจริงในวิถี Vibe Coder ยุคใหม่!
+                        </p>
+                        <div class="text-4xl sm:text-5xl font-black text-brand-500 font-mono" id="quiz-final-score">
+                            4 / 4 คะแนน
+                        </div>
+                        <button id="quiz-reset-full-btn" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-brand-500 via-brand-violet to-pink-500 text-white font-extrabold transition-all hover:opacity-95 shadow-lg shadow-brand-500/25">
+                            ทำแบบทดสอบอีกครั้ง
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer with Developer Credit -->
+    <footer class="bg-slate-950 text-slate-400 border-t border-slate-800/80 transition-colors duration-300 py-12 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center pb-8 border-b border-slate-800">
+                <!-- Branding -->
+                <div class="space-y-3 text-center md:text-left">
+                    <div class="flex items-center justify-center md:justify-start gap-2">
+                        <div class="p-2 rounded-xl bg-gradient-to-tr from-brand-500 to-brand-violet text-white">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-bold text-lg tracking-tight text-white">Vibe Coding Portal</span>
+                    </div>
+                    <p class="text-xs text-slate-500">
+                        แนวคิด นวัตกรรม และอนาคตของการเขียนโปรแกรมด้วยพลัง AI
+                    </p>
+                </div>
+
+                <!-- Fast Links -->
+                <div class="flex justify-center gap-6 text-sm">
+                    <a href="#about" class="hover:text-white transition-colors">แนวคิด</a>
+                    <a href="#simulator" class="hover:text-white transition-colors">โปรแกรมทดสอบ</a>
+                    <a href="#prog-skills" class="hover:text-white transition-colors">ทักษะการเขียนโปรแกรม</a>
+                    <a href="#skills" class="hover:text-white transition-colors">ทักษะสากล</a>
+                    <a href="#quiz" class="hover:text-white transition-colors">เช็กความรู้</a>
+                </div>
+
+                <!-- Developer Attribution (Requirement #5) -->
+                <div class="text-center md:text-right space-y-2">
+                    <span class="text-xs text-slate-500 block font-bold uppercase tracking-wider">ผู้พัฒนาเว็บไซต์ (Developer)</span>
+                    <div class="flex justify-center md:justify-end pb-1">
+                        <img src="https://lh3.googleusercontent.com/d/1YIV1PmKjdPdjquSmSxsfUPuKpL0vkZAO" alt="Chanittra Saetan" class="w-32 h-32 rounded-full border-4 border-brand-500 shadow-2xl object-cover ring-4 ring-indigo-500/20 transition-transform duration-500 hover:scale-105">
+                    </div>
+                    <span class="text-white font-extrabold text-base hover:text-brand-500 transition-colors cursor-pointer flex items-center justify-center md:justify-end gap-1.5">
+                        <i data-lucide="user" class="w-4 h-4 text-slate-400"></i>
+                        Chanittra Saetan
+                    </span>
+                    <span class="text-[10px] text-slate-600 block">© 2026 Chanittra Saetan. All Rights Reserved.</span>
+                </div>
+            </div>
+
+            <!-- Footer Bottom Note -->
+            <div class="pt-8 text-center text-xs text-slate-600 space-y-2">
+                <p>
+                    เว็บไซต์นี้สร้างขึ้นเพื่อการศึกษาแนวคิด Vibe Coding และโมเดลความฉลาดการทำงานของ AI ในยุคปัจจุบัน
+                </p>
+                <p class="text-[10px]">
+                    Powered by Modern Tailwind CSS, JavaScript ES6 & Lucide-Icons
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS Scripts for Interactivity -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Theme Toggle Elements
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const mobileThemeToggleBtn = document.getElementById('mobile-theme-toggle');
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Initialize theme based on preference
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', toggleTheme);
+        mobileThemeToggleBtn.addEventListener('click', toggleTheme);
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const isHidden = mobileMenu.classList.contains('hidden');
+            
+            // Switch Icon
+            if (isHidden) {
+                menuIcon.setAttribute('data-lucide', 'menu');
+            } else {
+                menuIcon.setAttribute('data-lucide', 'x');
+            }
+            lucide.createIcons();
+        });
+
+        // Close Mobile Menu on Click Links
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('data-lucide', 'menu');
+                lucide.createIcons();
+            });
+        });
+
+        // Header scroll effect
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                header.classList.add('glassmorphism', 'shadow-md');
+                header.classList.remove('bg-transparent');
+            } else {
+                header.classList.remove('glassmorphism', 'shadow-md');
+            }
+        });
+
+
+        // Interactive Vibe Coding Simulator Logic
+        const promptInput = document.getElementById('vibe-prompt');
+        const generateBtn = document.getElementById('vibe-generate-btn');
+        const clearBtn = document.getElementById('vibe-clear-btn');
+        const consoleText = document.getElementById('sim-console-text');
+        const promptTags = document.querySelectorAll('.prompt-tag');
+
+        // Quick templates
+        promptTags.forEach(tag => {
+            tag.addEventListener('click', () => {
+                const text = tag.textContent.trim().replace(/^[\u2300-\u23FF\u2600-\u26FF\u2700-\u27BF\uD83C-\uD83E][\uD83C-\uD83F\u200D\uFE0F]*/, '').trim();
+                promptInput.value = text;
+            });
+        });
+
+        // Simulator Engine
+        async function runSimulation(prompt) {
+            consoleText.innerHTML = ''; // clear output
+            generateBtn.disabled = true;
+            generateBtn.innerHTML = `<span class="animate-spin mr-2">⏳</span> กำลังประมวล Vibe...`;
+
+            const steps = [
+                { text: `🚀 [Vibe Coding Engine v1.5] เริ่มกระบวนการวิเคราะห์...`, delay: 600, color: 'text-brand-500' },
+                { text: `🔍 วิเคราะห์บริบท: "${prompt}"`, delay: 1000, color: 'text-slate-300' },
+                { text: `🧠 เรียกใช้โมเดลโครงสร้างพื้นฐาน (LLM Architecture Spec)...`, delay: 1200, color: 'text-yellow-400' },
+                { text: `✨ [AI] กำลังวางเค้าโครงแผนงานพัฒนา (Execution Roadmap)...`, delay: 1500, color: 'text-purple-400' },
+                { text: `💡 [โมดูล 1]: ส่วนติดต่อผู้ใช้แบบ Reactive (Tailwind UI)`, delay: 1800, color: 'text-cyan-400' },
+                { text: `💡 [โมดูล 2]: โมเดลประมวลตรรกะระบบ (System State Manager)`, delay: 1400, color: 'text-cyan-400' },
+                { text: `⚡ กำลังเชื่อมโยง Micro-dependencies และจัดรูปแบบ Clean Architecture`, delay: 2000, color: 'text-slate-400' },
+                { text: `🛠️ [AI] แก้ไขบั๊กทับซ้อนและจัดระดับความปลอดภัยโดยอัตโนมัติ (Zero-Bugs Compiler)...`, delay: 1600, color: 'text-emerald-500' },
+                { text: `🎉 [สำเร็จ] สร้างแอปพลิเคชันเสร็จสมบูรณ์ และพร้อม Deploy ทันที!`, delay: 1000, color: 'text-emerald-400 font-bold' }
+            ];
+
+            for (const step of steps) {
+                await appendToConsole(step.text, step.color, step.delay);
+            }
+
+            // Create simulation summary
+            const summaryDiv = document.createElement('div');
+            summaryDiv.className = "mt-4 p-4 bg-slate-900 border border-brand-500/20 rounded-xl space-y-2 text-xs sm:text-sm";
+            summaryDiv.innerHTML = `
+                <div class="flex items-center justify-between text-brand-emerald font-semibold mb-1">
+                    <span class="flex items-center gap-1"><i data-lucide="check-circle" class="w-4 h-4"></i> ระบบถูกจำลองการสร้างเสร็จสิ้น</span>
+                    <span class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded text-[10px]">PRODUCTION-READY</span>
+                </div>
+                <p class="text-slate-300"><strong>ไอเดีย:</strong> ${prompt}</p>
+                <p class="text-slate-400"><strong>เทคโนโลยีที่ AI เลือกใช้:</strong> HTML5, Tailwind CSS, Local Storage, ES6 modules</p>
+                <div class="pt-2 flex gap-2">
+                    <button class="bg-brand-500 hover:bg-brand-600 text-white font-bold py-1 px-3 rounded text-xs transition-all animate-pulse" onclick="alert('จำลองการก๊อปปี้โค้ดสำเร็จ! (นี่คือระบบจำลอง)')">คัดลอก Source Code</button>
+                    <button class="bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 py-1 px-3 rounded text-xs transition-all" onclick="alert('กำลังเริ่มระบบดูตัวอย่างเสมือนจริง...')">ดูผลลัพธ์พรีวิว</button>
+                </div>
+            `;
+            consoleText.appendChild(summaryDiv);
+            lucide.createIcons();
+
+            generateBtn.disabled = false;
+            generateBtn.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4"></i> เริ่มต้น Vibe Coding!`;
+            lucide.createIcons();
+        }
+
+        function appendToConsole(text, colorClass, delay) {
+            return new Promise(resolve => {
+                setTimeout(() => {
+                    const p = document.createElement('p');
+                    p.className = `${colorClass} transition-all duration-300 transform translate-x-1`;
+                    p.innerHTML = text;
+                    consoleText.appendChild(p);
+                    consoleText.scrollTop = consoleText.scrollHeight;
+                    resolve();
+                }, delay);
+            });
+        }
+
+        generateBtn.addEventListener('click', () => {
+            const prompt = promptInput.value.trim();
+            if (!prompt) {
+                alert("กรุณากรอกไอเดียแอปที่คุณต้องการ Vibe Coding ก่อนครับ!");
+                return;
+            }
+            runSimulation(prompt);
+        });
+
+        clearBtn.addEventListener('click', () => {
+            consoleText.innerHTML = `<p class="text-slate-400">// ล้างหน้าจอแล้ว ป้อนข้อมูลแล้วลองรัน Vibe Coding อีกครั้ง...</p>`;
+        });
+
+
+        // Interactive Quiz Logic
+        const quizData = [
+            {
+                question: "Vibe Coding คือรูปแบบการเขียนโค้ดลักษณะใด?",
+                answers: [
+                    "การเขียนโปรแกรมด้วยการเขียนกระดาษก่อนพิมพ์จริง",
+                    "การใช้ภาษาโปรแกรมเก่าๆ ร่วมกับเครื่องเล่นเทปคาสเซ็ท",
+                    "ผู้ใช้บอกไอเดียให้ AI เขียนโค้ดหลักและคอยควบคุมภาพรวมการทำงาน",
+                    "การเขียนเว็บด้วยคีย์บอร์ดที่ปรับแต่งไฟ RGB ตามเสียงเพลง"
+                ],
+                correct: 2
+            },
+            {
+                question: "บทบาทของโปรแกรมเมอร์เปลี่ยนไปอย่างไรในยุค Vibe Coding?",
+                answers: [
+                    "เปลี่ยนจากผู้ลงมือพิมพ์โค้ด (Typist) ไปเป็นผู้กำกับและตรวจสอบระบบ (Director/Reviewer)",
+                    "เปลี่ยนไปทำอาชีพอื่น เพราะ AI ทำงานเสร็จสมบูรณ์ 100% โดยไม่ต้องมีมนุษย์เลย",
+                    "เปลี่ยนมาพิมพ์สัมผัสให้รวดเร็วยิ่งขึ้นกว่าเดิม 10 เท่า",
+                    "ไม่มีการเปลี่ยนแปลงเลย ทุกอย่างยังคงเดิมเหมือนปี 2010"
+                ],
+                correct: 0
+            },
+            {
+                question: "ข้อดีที่ชัดเจนที่สุดของการทำ Vibe Coding คืออะไร?",
+                answers: [
+                    "ไม่ต้องใช้อินเทอร์เน็ตในการทำงาน",
+                    "ความเร็วในการขึ้นชิ้นงานต้นแบบ (Speed of Prototyping) ที่เร็วกว่าเดิมมหาศาล",
+                    "ทำให้เว็บไซต์ที่ได้ไม่จำเป็นต้องทำงานบนสมาร์ตโฟน",
+                    "ได้หน้าตาเว็บที่เหมือนกับยุค 90s เสมอ"
+                ],
+                correct: 1
+            },
+            {
+                question: "ทักษะที่เรียกว่า Prompt Engineering มีความสำคัญอย่างไรในวิถี Vibe Coding?",
+                answers: [
+                    "ใช้สำหรับลงรหัสผ่านเพื่อป้องกันแฮกเกอร์",
+                    "ใช้ในการพิมพ์หาความหมายคำศัพท์เชิงเทคนิคด่วนที่สุด",
+                    "ศิลปะการสื่อสารและบอกบริบทอย่างชัดเจน เพื่อให้ AI เข้าใจและส่งมอบงานได้ตรงจุด",
+                    "เป็นชื่อโปรแกรมจัดการเครื่องพิมพ์ยี่ห้อดัง"
+                ],
+                correct: 2
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedAnswerIndex = null;
+
+        const quizQuestionEl = document.getElementById('quiz-question');
+        const quizAnswersGridEl = document.getElementById('quiz-answers-grid');
+        const quizProgressTextEl = document.getElementById('quiz-progress-text');
+        const quizScoreBadgeEl = document.getElementById('quiz-score-badge');
+        const quizProgressBarEl = document.getElementById('quiz-progress-bar');
+        const quizNextBtn = document.getElementById('quiz-next-btn');
+        const quizRestartBtn = document.getElementById('quiz-restart-btn');
+        const quizResetFullBtn = document.getElementById('quiz-reset-full-btn');
+        const quizContainer = document.getElementById('quiz-container');
+        const quizResult = document.getElementById('quiz-result');
+        const quizFinalScore = document.getElementById('quiz-final-score');
+        const quizResultFeedback = document.getElementById('quiz-result-feedback');
+
+        function loadQuestion() {
+            selectedAnswerIndex = null;
+            quizNextBtn.disabled = true;
+            
+            const currentQuestion = quizData[currentQuestionIndex];
+            
+            // Progress Bar & Info
+            quizProgressTextEl.textContent = `คำถามข้อที่ ${currentQuestionIndex + 1} / ${quizData.length}`;
+            quizScoreBadgeEl.textContent = `คะแนน: ${score}`;
+            const progressPercent = ((currentQuestionIndex + 1) / quizData.length) * 100;
+            quizProgressBarEl.style.width = `${progressPercent}%`;
+
+            // Setup Question
+            quizQuestionEl.textContent = currentQuestion.question;
+
+            // Setup Answers Grid
+            quizAnswersGridEl.innerHTML = '';
+            currentQuestion.answers.forEach((answer, index) => {
+                const button = document.createElement('button');
+                button.className = "quiz-answer-btn p-4 rounded-xl border-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-left text-sm font-semibold hover:border-brand-500 hover:bg-brand-50/20 dark:hover:bg-brand-900/30 transition-all flex items-center justify-between shadow-sm duration-300";
+                button.innerHTML = `
+                    <span>${index + 1}. ${answer}</span>
+                    <span class="w-5 h-5 rounded-full border border-slate-300 dark:border-slate-600 flex items-center justify-center text-xs shrink-0 ml-2"></span>
+                `;
+                button.addEventListener('click', () => selectAnswer(index));
+                quizAnswersGridEl.appendChild(button);
+            });
+        }
+
+        function selectAnswer(answerIndex) {
+            if (selectedAnswerIndex !== null) return; // Prevent change after answer
+
+            selectedAnswerIndex = answerIndex;
+            const currentQuestion = quizData[currentQuestionIndex];
+            const isCorrect = answerIndex === currentQuestion.correct;
+
+            if (isCorrect) {
+                score++;
+                quizScoreBadgeEl.textContent = `คะแนน: ${score}`;
+            }
+
+            // Update UI answers showing correct / incorrect
+            const buttons = quizAnswersGridEl.querySelectorAll('.quiz-answer-btn');
+            buttons.forEach((btn, idx) => {
+                const indicator = btn.querySelector('span:last-child');
+                if (idx === currentQuestion.correct) {
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50/10', 'text-emerald-600', 'dark:text-emerald-400');
+                    indicator.innerHTML = '<i data-lucide="check" class="w-3 h-3 text-emerald-500"></i>';
+                    indicator.classList.add('border-emerald-500', 'bg-emerald-500/10');
+                } else if (idx === selectedAnswerIndex) {
+                    btn.classList.add('border-red-500', 'bg-red-50/10', 'text-red-600', 'dark:text-red-400');
+                    indicator.innerHTML = '<i data-lucide="x" class="w-3 h-3 text-red-500"></i>';
+                    indicator.classList.add('border-red-500', 'bg-red-500/10');
+                }
+                // Disable all
+                btn.disabled = true;
+                btn.classList.remove('hover:border-brand-500', 'hover:bg-brand-50/20', 'dark:hover:bg-brand-900/30');
+            });
+
+            lucide.createIcons();
+            quizNextBtn.disabled = false;
+        }
+
+        quizNextBtn.addEventListener('click', () => {
+            if (currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        });
+
+        function showResults() {
+            quizContainer.classList.add('hidden');
+            quizResult.classList.remove('hidden');
+
+            quizFinalScore.textContent = `${score} / ${quizData.length} คะแนน`;
+            
+            let feedback = '';
+            if (score === quizData.length) {
+                feedback = `สุดยอดมาก! คุณตอบถูกครบทุกข้อ คุณมีทักษะความรู้พร้อมเป็น "Vibe Coder" ระดับสูงในการนำพา AI สรรค์สร้างทุกอย่างตามต้องการแล้ว!`;
+            } else if (score >= 2) {
+                feedback = `ยอดเยี่ยม! คุณตอบถูกถึง ${score} ข้อ คุณเข้าใจวิถีชีวิตของการเป็นโปรแกรมเมอร์แนวหน้า และมีพื้นฐานที่ดีมากต่อโลกยุค AI พลวัต`;
+            } else {
+                feedback = `พยายามได้ดีมาก! คุณเรียนรู้ความเข้าใจเบื้องต้นแล้ว ลองทบทวนข้อมูลในหัวข้อก่อนหน้าและทำข้อสอบใหม่อีกครั้งเพื่อเสริมสร้างความแมนยำนะครับ`;
+            }
+            quizResultFeedback.textContent = feedback;
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            quizContainer.classList.remove('hidden');
+            quizResult.classList.add('hidden');
+            loadQuestion();
+        }
+
+        quizRestartBtn.addEventListener('click', restartQuiz);
+        quizResetFullBtn.addEventListener('click', restartQuiz);
+
+        // Start Quiz on load
+        loadQuestion();
+    </script>
+</body>
+</html>
